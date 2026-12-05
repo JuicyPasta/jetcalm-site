@@ -1,0 +1,71 @@
+# The pages repo served locally as GitHub Pages serves it: python3 -m http.server 8792 --directory juicypasta.github.io
+# 2026-12-05 01:38 EST
+
+$ curl -s http://127.0.0.1:8792/jetcalm/turbulence-forecast/ | grep -E 'old-host-redirect|http-equiv|location.replace|rel="canonical"'
+<!-- old-host-redirect -->
+<meta http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-forecast/">
+<script>location.replace("https://jetcalm.app/turbulence-forecast/" + location.search + location.hash)</script>
+<!-- /old-host-redirect -->
+<link rel="canonical" href="https://jetcalm.app/turbulence-forecast/">
+
+$ curl -s http://127.0.0.1:8792/jetcalm/de/flugangst/ | grep -E 'old-host-redirect|http-equiv|location.replace|rel="canonical"'
+<!-- old-host-redirect -->
+<meta http-equiv="refresh" content="0; url=https://jetcalm.app/de/flugangst/">
+<script>location.replace("https://jetcalm.app/de/flugangst/" + location.search + location.hash)</script>
+<!-- /old-host-redirect -->
+<link rel="canonical" href="https://jetcalm.app/de/flugangst/">
+
+$ curl -s http://127.0.0.1:8792/jetcalm/turbulence-forecast-accuracy/ | grep -E 'old-host-redirect|http-equiv|location.replace|rel="canonical"'
+<!-- old-host-redirect -->
+<meta http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-forecast-accuracy/">
+<script>location.replace("https://jetcalm.app/turbulence-forecast-accuracy/" + location.search + location.hash)</script>
+<!-- /old-host-redirect -->
+<link rel="canonical" href="https://jetcalm.app/turbulence-forecast-accuracy/">
+
+$ curl -s http://127.0.0.1:8792/jetcalm/press/ | grep -E 'old-host-redirect|http-equiv|location.replace|rel="canonical"'
+<!-- old-host-redirect -->
+<meta http-equiv="refresh" content="0; url=https://jetcalm.app/press/">
+<script>location.replace("https://jetcalm.app/press/" + location.search + location.hash)</script>
+<!-- /old-host-redirect -->
+<link rel="canonical" href="https://jetcalm.app/press/">
+
+# all 17 redirected pages: the meta refresh URL each one carries
+/jetcalm/turbulence-forecast/        http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-forecast/"
+/jetcalm/es/turbulencias-vuelo/      http-equiv="refresh" content="0; url=https://jetcalm.app/es/turbulencias-vuelo/"
+/jetcalm/pt/turbulencia-voo/         http-equiv="refresh" content="0; url=https://jetcalm.app/pt/turbulencia-voo/"
+/jetcalm/de/turbulenzen-vorhersage/  http-equiv="refresh" content="0; url=https://jetcalm.app/de/turbulenzen-vorhersage/"
+/jetcalm/fr/turbulences-avion/       http-equiv="refresh" content="0; url=https://jetcalm.app/fr/turbulences-avion/"
+/jetcalm/it/turbolenze-aereo/        http-equiv="refresh" content="0; url=https://jetcalm.app/it/turbolenze-aereo/"
+/jetcalm/turbulence-forecast-accuracy/ http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-forecast-accuracy/"
+/jetcalm/press/                      http-equiv="refresh" content="0; url=https://jetcalm.app/press/"
+/jetcalm/is-turbulence-dangerous/    http-equiv="refresh" content="0; url=https://jetcalm.app/is-turbulence-dangerous/"
+/jetcalm/turbulence-anxiety/         http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-anxiety/"
+/jetcalm/it/paura-di-volare/         http-equiv="refresh" content="0; url=https://jetcalm.app/it/paura-di-volare/"
+/jetcalm/pt/medo-de-voar/            http-equiv="refresh" content="0; url=https://jetcalm.app/pt/medo-de-voar/"
+/jetcalm/de/flugangst/               http-equiv="refresh" content="0; url=https://jetcalm.app/de/flugangst/"
+/jetcalm/fr/peur-de-l-avion/         http-equiv="refresh" content="0; url=https://jetcalm.app/fr/peur-de-l-avion/"
+/jetcalm/es/miedo-a-volar/           http-equiv="refresh" content="0; url=https://jetcalm.app/es/miedo-a-volar/"
+/jetcalm/turbulence-map/             http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-map/"
+/jetcalm/turbulence-tracker/         http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-tracker/"
+
+$ curl -s http://127.0.0.1:8792/jetcalm/ | grep -c -E 'old-host-redirect|http-equiv|location.replace'
+HTTP 200, 0
+
+$ curl -s http://127.0.0.1:8792/jetcalm/support.html | grep -c -E 'old-host-redirect|http-equiv|location.replace'
+HTTP 200, 0
+
+$ curl -s http://127.0.0.1:8792/jetcalm/privacy.html | grep -c -E 'old-host-redirect|http-equiv|location.replace'
+HTTP 200, 0
+
+# hreflang on the github.io copy of the forecast page (all jetcalm.app)
+<link rel="alternate" hreflang="en" href="https://jetcalm.app/turbulence-forecast/">
+<link rel="alternate" hreflang="es" href="https://jetcalm.app/es/turbulencias-vuelo/">
+<link rel="alternate" hreflang="pt" href="https://jetcalm.app/pt/turbulencia-voo/">
+<link rel="alternate" hreflang="de" href="https://jetcalm.app/de/turbulenzen-vorhersage/">
+<link rel="alternate" hreflang="fr" href="https://jetcalm.app/fr/turbulences-avion/">
+<link rel="alternate" hreflang="it" href="https://jetcalm.app/it/turbolenze-aereo/">
+<link rel="alternate" hreflang="x-default" href="https://jetcalm.app/turbulence-forecast/">
+
+# the github.io sitemaps: Jetcalm entries at the old host
+/Users/jackson/code/Projects/juicypasta.github.io/sitemap.xml:0
+/Users/jackson/code/Projects/juicypasta.github.io/sitemap.txt:0

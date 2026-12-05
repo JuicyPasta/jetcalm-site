@@ -1,0 +1,67 @@
+# 2026-12-05 01:38 EST headless Chromium (Playwright 1.58.2, chromium_headless_shell-1255); old host = the pages repo at this commit served on 127.0.0.1:8792
+
+## live jetcalm.app, scripts on (a phone opening a shared link)
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30
+    -> https://jetcalm.app/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112
+    -> https://jetcalm.app/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112
+ok  /jetcalm/turbulence-forecast/?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7
+    -> https://jetcalm.app/turbulence-forecast/?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7
+ok  /jetcalm/de/turbulenzen-vorhersage/?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507
+    -> https://jetcalm.app/de/turbulenzen-vorhersage/?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507
+ok  /jetcalm/fr/turbulences-avion/?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6
+    -> https://jetcalm.app/fr/turbulences-avion/?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6
+ok  /jetcalm/es/turbulencias-vuelo/?from=MAD&to=EZE&date=2026-12-01&time=23%3A55
+    -> https://jetcalm.app/es/turbulencias-vuelo/?from=MAD&to=EZE&date=2026-12-01&time=23%3A55
+ok  /jetcalm/pt/turbulencia-voo/?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82
+    -> https://jetcalm.app/pt/turbulencia-voo/?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&utm_source=google&utm_medium=cpc#faq
+    -> https://jetcalm.app/turbulence-forecast/?from=JFK&to=LHR&utm_source=google&utm_medium=cpc#faq
+ok  /jetcalm/de/flugangst/
+    -> https://jetcalm.app/de/flugangst/
+ok  /jetcalm/turbulence-map/#usa
+    -> https://jetcalm.app/turbulence-map/#usa
+
+## jetcalm.app answering after 1.5 s (the old page finishes loading first): the refresh must not win
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30
+    -> https://jetcalm.app/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112
+    -> https://jetcalm.app/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112
+ok  /jetcalm/turbulence-forecast/?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7
+    -> https://jetcalm.app/turbulence-forecast/?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7
+ok  /jetcalm/de/turbulenzen-vorhersage/?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507
+    -> https://jetcalm.app/de/turbulenzen-vorhersage/?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507
+ok  /jetcalm/fr/turbulences-avion/?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6
+    -> https://jetcalm.app/fr/turbulences-avion/?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6
+ok  /jetcalm/es/turbulencias-vuelo/?from=MAD&to=EZE&date=2026-12-01&time=23%3A55
+    -> https://jetcalm.app/es/turbulencias-vuelo/?from=MAD&to=EZE&date=2026-12-01&time=23%3A55
+ok  /jetcalm/pt/turbulencia-voo/?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82
+    -> https://jetcalm.app/pt/turbulencia-voo/?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&utm_source=google&utm_medium=cpc#faq
+    -> https://jetcalm.app/turbulence-forecast/?from=JFK&to=LHR&utm_source=google&utm_medium=cpc#faq
+ok  /jetcalm/de/flugangst/
+    -> https://jetcalm.app/de/flugangst/
+ok  /jetcalm/turbulence-map/#usa
+    -> https://jetcalm.app/turbulence-map/#usa
+
+## scripts off: the meta refresh alone (the bare page, query lost, expected)
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30
+    -> https://jetcalm.app/turbulence-forecast/
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112
+    -> https://jetcalm.app/turbulence-forecast/
+ok  /jetcalm/turbulence-forecast/?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7
+    -> https://jetcalm.app/turbulence-forecast/
+ok  /jetcalm/de/turbulenzen-vorhersage/?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507
+    -> https://jetcalm.app/de/turbulenzen-vorhersage/
+ok  /jetcalm/fr/turbulences-avion/?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6
+    -> https://jetcalm.app/fr/turbulences-avion/
+ok  /jetcalm/es/turbulencias-vuelo/?from=MAD&to=EZE&date=2026-12-01&time=23%3A55
+    -> https://jetcalm.app/es/turbulencias-vuelo/
+ok  /jetcalm/pt/turbulencia-voo/?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82
+    -> https://jetcalm.app/pt/turbulencia-voo/
+ok  /jetcalm/turbulence-forecast/?from=JFK&to=LHR&utm_source=google&utm_medium=cpc#faq
+    -> https://jetcalm.app/turbulence-forecast/
+ok  /jetcalm/de/flugangst/
+    -> https://jetcalm.app/de/flugangst/
+ok  /jetcalm/turbulence-map/#usa
+    -> https://jetcalm.app/turbulence-map/

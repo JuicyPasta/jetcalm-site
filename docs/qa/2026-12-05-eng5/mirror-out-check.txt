@@ -1,0 +1,26 @@
+python mirror.py ../juicypasta.github.io /Volumes/P7/agent-builds/jetcalm-eng5/out -> 19 pages in out/sitemap.xml
+page (jetcalm.app)                                   source has block  out: block/refresh/replace  canonical is its own address
+https://jetcalm.app/                                 no (stays)        none                        True
+https://jetcalm.app/turbulence-forecast/             yes               none                        True
+https://jetcalm.app/es/turbulencias-vuelo/           yes               none                        True
+https://jetcalm.app/pt/turbulencia-voo/              yes               none                        True
+https://jetcalm.app/de/turbulenzen-vorhersage/       yes               none                        True
+https://jetcalm.app/fr/turbulences-avion/            yes               none                        True
+https://jetcalm.app/it/turbolenze-aereo/             yes               none                        True
+https://jetcalm.app/turbulence-forecast-accuracy/    yes               none                        True
+https://jetcalm.app/press/                           yes               none                        True
+https://jetcalm.app/is-turbulence-dangerous/         yes               none                        True
+https://jetcalm.app/turbulence-anxiety/              yes               none                        True
+https://jetcalm.app/it/paura-di-volare/              yes               none                        True
+https://jetcalm.app/pt/medo-de-voar/                 yes               none                        True
+https://jetcalm.app/de/flugangst/                    yes               none                        True
+https://jetcalm.app/fr/peur-de-l-avion/              yes               none                        True
+https://jetcalm.app/es/miedo-a-volar/                yes               none                        True
+https://jetcalm.app/turbulence-map/                  yes               none                        True
+https://jetcalm.app/turbulence-tracker/              yes               none                        True
+https://jetcalm.app/support.html                     no (stays)        none                        True
+privacy.html canonical: ['https://juicypasta.github.io/jetcalm/privacy.html'] | redirect: False
+robots.txt: User-agent: * | Allow: / |  | Sitemap: https://jetcalm.app/sitemap.xml
+ALL OK
+
+out page == source page minus the block, byte for byte: 19 of 19 (every page but privacy.html, which is copied as it is)

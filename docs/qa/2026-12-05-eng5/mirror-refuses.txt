@@ -1,0 +1,9 @@
+# 2026-12-05 01:40 EST a copy of the pages with turbulence-map's block left without its end marker
+$ python3 mirror.py /Volumes/P7/agent-builds/jetcalm-eng5/broken-src /Volumes/P7/agent-builds/jetcalm-eng5/out-broken
+nothing should be published:
+  turbulence-map/index.html: would redirect (a meta refresh)
+  turbulence-map/index.html: would redirect (a script redirect to jetcalm.app)
+  turbulence-map/index.html: would redirect (the old host's redirect block)
+exit 1
+$ ls /Volumes/P7/agent-builds/jetcalm-eng5/out-broken
+ls: /Volumes/P7/agent-builds/jetcalm-eng5/out-broken: No such file or directory
