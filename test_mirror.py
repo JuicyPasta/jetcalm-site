@@ -123,3 +123,47 @@ def test_nothing_is_written_when_the_pages_are_not_there(tmp_path):
         mirror.mirror(tmp_path / "src", tmp_path / "out")
     assert "nothing is written" in str(stop.value)
     assert not (tmp_path / "out").exists()
+
+
+# The pages' copies at the old host send visitors to jetcalm.app with a marked block in <head>
+# (juicypasta.github.io's _tools/jetcalm-pages/redirect.mjs writes it). Here the block must go:
+# a page on jetcalm.app that sends people to jetcalm.app never stops loading.
+REDIRECT = ('<!-- old-host-redirect -->\n'
+            '<meta http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-forecast/">\n'
+            "<script>location.replace('https://jetcalm.app/turbulence-forecast/' + location.search + location.hash)</script>\n"
+            '<!-- /old-host-redirect -->\n')
+
+
+def test_the_old_hosts_redirect_is_taken_out(tmp_path):
+    src, out = source(tmp_path), tmp_path / "out"
+    head = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    rest = page("https://jetcalm.app/turbulence-forecast/", '\n<script type="module" src="app.js"></script>\n</head>\n')
+    (src / "jetcalm" / "turbulence-forecast" / "index.html").write_text(head + REDIRECT + rest)
+    mirror.mirror(src, out)
+    assert (out / "turbulence-forecast" / "index.html").read_text() == head + rest
+
+
+@pytest.mark.parametrize("left", [
+    '<meta http-equiv="refresh" content="0; url=https://jetcalm.app/turbulence-forecast/">',  # outside the block
+    '<META HTTP-EQUIV="Refresh" CONTENT="0;URL=https://jetcalm.app/">',
+    '<meta http-equiv=refresh content="0; url=https://jetcalm.app/">',
+    "<script>location.replace('https://jetcalm.app/turbulence-forecast/' + location.search)</script>",
+    '<script>window.location.href = "https://jetcalm.app/"</script>',
+    REDIRECT.replace("<!-- /old-host-redirect -->\n", ""),  # a block that never ends is not taken out
+])
+def test_a_page_that_would_redirect_stops_the_run(tmp_path, left):
+    src, out = source(tmp_path), tmp_path / "out"
+    (src / "jetcalm" / "turbulence-forecast" / "index.html").write_text(page("https://jetcalm.app/turbulence-forecast/", left))
+    with pytest.raises(SystemExit) as stop:
+        mirror.mirror(src, out)
+    assert "turbulence-forecast/index.html" in str(stop.value) and "redirect" in str(stop.value)
+    assert not out.exists()
+
+
+def test_a_script_that_would_redirect_stops_the_run(tmp_path):
+    src, out = source(tmp_path), tmp_path / "out"
+    (src / "jetcalm" / "turbulence-forecast" / "app.js").write_text("location.assign('https://jetcalm.app/');")
+    with pytest.raises(SystemExit) as stop:
+        mirror.mirror(src, out)
+    assert "turbulence-forecast/app.js" in str(stop.value)
+    assert not out.exists()

@@ -8,6 +8,13 @@ the apps and the store listings point for support and privacy. This puts the
 same files at the root of https://jetcalm.app/:
 
   * every file of jetcalm/ is copied as it is, except the tests (test/ folders);
+  * the old host's redirect is taken out: there, each tool and article page sends
+    visitors to its address here (a meta refresh and a script, between
+    <!-- old-host-redirect --> and <!-- /old-host-redirect --> in its <head>,
+    written by _tools/jetcalm-pages/redirect.mjs in the pages repository). Here
+    that would send a page to itself forever, so a page or script that would
+    still redirect (a meta refresh, or a script sending the visitor to
+    jetcalm.app) stops the run and nothing is published;
   * in text files, the pages' address on the old host becomes the new one
     (canonical links, hreflang, og: tags, JSON-LD), so a page that still names
     the old host there is right here. The data feed's address
@@ -36,6 +43,16 @@ TEXT = {".html", ".xml", ".json", ".js", ".mjs", ".css", ".txt", ".webmanifest",
 STAYS = {"privacy.html"}
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]*)">')
 KEY_FILE = re.compile(r"[0-9a-f]{32}\.txt")
+# the old host's redirect, written into each tool and article page's <head> there; never published here
+OLD_HOST_REDIRECT = re.compile(r"<!-- old-host-redirect -->.*?<!-- /old-host-redirect -->\n?", re.S)
+# what would make a page here leave for jetcalm.app: a meta refresh (to anywhere), a script sending it there,
+# or a redirect block left whole or half
+REDIRECTS = [
+    ("a meta refresh", re.compile(r"<meta[^>]*http-equiv\s*=\s*[\"']?refresh", re.I)),
+    ("a script redirect to jetcalm.app",
+     re.compile(r"location(?:\.href)?\s*(?:=|\.\s*(?:replace|assign)\s*\()\s*[\"'`]" + re.escape(NEW), re.I)),
+    ("the old host's redirect block", re.compile(r"old-host-redirect")),
+]
 
 
 def rewrite(text):
@@ -71,7 +88,8 @@ def sitemap(source_xml):
 
 
 def check(out):
-    """Every page names its own address here as canonical (the old host's for STAYS). Returns what is wrong."""
+    """Every page names its own address here as canonical (the old host's for STAYS), and no page or script
+    sends the visitor away. Returns what is wrong."""
     wrong = []
     for f in sorted(out.rglob("*.html")):
         rel = f.relative_to(out)
@@ -79,6 +97,11 @@ def check(out):
         want = f"{OLD}/{rel.as_posix()}" if rel.as_posix() in STAYS else address(rel)
         if found != [want]:
             wrong.append(f"{rel}: canonical {found or 'missing'}, should be {want}")
+    for f in sorted(p for p in out.rglob("*") if p.suffix.lower() in {".html", ".js", ".mjs"}):
+        text = f.read_text(encoding="utf-8")
+        for what, pattern in REDIRECTS:
+            if pattern.search(text):
+                wrong.append(f"{f.relative_to(out)}: would redirect ({what})")
     return wrong
 
 
@@ -99,6 +122,8 @@ def mirror(source, out):
         files += 1
         if f.suffix.lower() in TEXT and rel.as_posix() not in STAYS:
             text = f.read_text(encoding="utf-8")
+            if f.suffix.lower() == ".html":
+                text = OLD_HOST_REDIRECT.sub("", text)
             new = rewrite(text)
             changed += new != text
             to.write_text(new, encoding="utf-8")

@@ -8,7 +8,7 @@ There is no site in here. The pages are written and built in [juicypasta.github.
 gh workflow run mirror.yml -R JuicyPasta/jetcalm-site
 ```
 
-Both hosts serve the same files. jetcalm.app is the pages' canonical address; the old one (`juicypasta.github.io/jetcalm/`) keeps working because the apps and the store listings link to it. The privacy policy is the one page whose canonical address stays at the old host.
+jetcalm.app is the pages' one address. At the old one (`juicypasta.github.io/jetcalm/`) every tool and article page sends visitors to the same page here, query and `#` kept, so a forecast shared from an old build of the app still opens: a meta refresh and a script in a marked block of its `<head>` (`<!-- old-host-redirect -->`), which the mirror takes out. A page or script that would still redirect here stops the run and nothing is published, because it would send the page to itself forever. The home page, support and privacy keep answering at the old host, where the apps and the store listings link them, and the privacy policy is the one page whose canonical address stays there.
 
 The forecast data is in [jetcalm-data](https://github.com/JuicyPasta/jetcalm-data) and is read from `juicypasta.github.io/jetcalm-data/` by the pages and the apps. It does not move.
 

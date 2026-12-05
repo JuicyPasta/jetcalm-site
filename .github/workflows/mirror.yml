@@ -2,13 +2,15 @@ name: mirror
 
 # Jetcalm's pages are written and built in JuicyPasta/juicypasta.github.io
 # (jetcalm/). This copies them to the root of https://jetcalm.app/ with the
-# pages' address changed in canonical links and the like, and nothing else.
+# pages' address changed in canonical links and the like and the old host's
+# redirect block taken out, and nothing else.
 #
 # Every hour, on a push here, or by hand (after a change to the pages:
 # gh workflow run mirror.yml -R JuicyPasta/jetcalm-site). A run that finds the
 # site already made from the same pages and the same script publishes nothing.
-# If the source is not there, a page lacks its canonical link or the tests
-# fail, nothing is published and the site stays as it was.
+# If the source is not there, a page lacks its canonical link, a page would
+# still redirect or the tests fail, nothing is published and the site stays
+# as it was.
 on:
   schedule:
     - cron: "17 * * * *"
