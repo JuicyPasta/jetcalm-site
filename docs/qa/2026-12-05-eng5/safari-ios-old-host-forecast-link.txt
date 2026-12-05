@@ -1,0 +1,7 @@
+# 2026-12-05 01:42 EST iOS Safari (WebKit) on the pool simulator "Pool 1 iPhone 18 Pro Max" (leased, then released)
+# old host = the pages repo served on 127.0.0.1:8792 (the simulator shares the Mac's network)
+$ xcrun simctl openurl <udid> "http://127.0.0.1:8792/jetcalm/turbulence-forecast/?from=JFK&to=LHR&date=2026-12-05&time=18%3A30&flight=BA112"
+$ xcrun simctl io <udid> screenshot safari-ios-old-host-forecast-link.png
+Safari's address bar reads jetcalm.app, and the live page there shows the forecast the link carried
+(JFK -> LHR, takeoff Sat Dec 5 6:30 PM New York time): the script's navigation, with the query, won
+over the meta refresh, which would have opened the bare page.
