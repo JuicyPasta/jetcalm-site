@@ -1,0 +1,22 @@
+Sat Dec  5 01:56:50 EST 2026
+ | app: 200 refresh=0 | gh: 
+turbulence-forecast/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/turbulence-forecast/
+es/turbulencias-vuelo/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/es/turbulencias-vuelo/
+pt/turbulencia-voo/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/pt/turbulencia-voo/
+de/turbulenzen-vorhersage/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/de/turbulenzen-vorhersage/
+fr/turbulences-avion/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/fr/turbulences-avion/
+it/turbolenze-aereo/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/it/turbolenze-aereo/
+turbulence-forecast-accuracy/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/turbulence-forecast-accuracy/
+press/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/press/
+is-turbulence-dangerous/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/is-turbulence-dangerous/
+turbulence-anxiety/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/turbulence-anxiety/
+it/paura-di-volare/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/it/paura-di-volare/
+pt/medo-de-voar/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/pt/medo-de-voar/
+de/flugangst/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/de/flugangst/
+fr/peur-de-l-avion/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/fr/peur-de-l-avion/
+es/miedo-a-volar/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/es/miedo-a-volar/
+turbulence-map/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/turbulence-map/
+turbulence-tracker/ | app: 200 refresh=0 | gh: url=https://jetcalm.app/turbulence-tracker/
+support.html | app: 200 refresh=0 | gh: 
+privacy refresh: 0
+app 'very rarely damages an airliner': 3  'Most turbulence injuries': 2
